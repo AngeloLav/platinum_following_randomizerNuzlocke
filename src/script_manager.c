@@ -26,6 +26,7 @@
 #include "trainer_data.h"
 #include "vars_flags.h"
 #include "run_extras.h"
+#include "run_event_items.h"
 #include "run_session.h"
 
 #include "res/field/scripts/scr_seq.naix"
@@ -633,7 +634,7 @@ static BOOL ScriptManager_SetHiddenItem(FieldSystem *fieldSystem, ScriptManager 
     }
 
     *scriptParam0 = RunExtras_FieldItem(RunSession_Config(),
-        ((u32)fieldSystem->location->mapHeaderID << 16) | scriptID, item[i].item);
+        ((u32)RunEventItems_OriginalMap(fieldSystem->location->mapHeaderID) << 16) | scriptID, item[i].item);
     *scriptParam1 = item[i].qty;
     *scriptParam2 = Script_GetHiddenItemFlag(scriptID);
 

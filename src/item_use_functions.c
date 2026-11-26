@@ -975,15 +975,11 @@ static enum ItemUseCheckResult CanUseAzureFlute(const ItemUseContext *usageConte
 {
     VarsFlags *v0 = SaveData_GetVarsFlags(usageContext->fieldSystem->saveData);
 
-    if (SystemFlag_CheckGameCompleted(v0) == FALSE) {
+    if (*VarsFlags_GetVarAddress(v0, VAR_EXITED_DISTORTION_WORLD_STATE) < 2) {
         return ITEM_USE_CANNOT_USE_GENERIC;
     }
 
     if (SystemVars_CheckDistributionEvent(v0, DISTRIBUTION_EVENT_ARCEUS) == FALSE) {
-        return ITEM_USE_CANNOT_USE_GENERIC;
-    }
-
-    if (Pokedex_IsNationalDexObtained(SaveData_GetPokedex(usageContext->fieldSystem->saveData)) == FALSE) {
         return ITEM_USE_CANNOT_USE_GENERIC;
     }
 

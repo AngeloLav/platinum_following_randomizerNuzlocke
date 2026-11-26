@@ -4,6 +4,7 @@
 
 
     ScriptEntry EternaCitySouthHouse_ProfOak
+    ScriptEntry EternaCitySouthHouse_OnTransition
     ScriptEntryEnd
 
 EternaCitySouthHouse_ProfOak:
@@ -12,6 +13,7 @@ EternaCitySouthHouse_ProfOak:
     FacePlayer
     Call EternaCitySouthHouse_TryMemberCard
     Call EternaCitySouthHouse_TryOaksLetter
+    Call EternaCitySouthHouse_TryAzureFlute
     GoToIfSet FLAG_CAUGHT_ROAMING_LEGENDARY_BIRDS, EternaCitySouthHouse_PokedexRatingsCheckOak2
     Call EternaCitySouthHouse_CheckCaughtAllRoamingLegendaryBirds
     GoToIfEq VAR_RESULT, TRUE, EternaCitySouthHouse_CaughtAllRoamingLegendaryBirds
@@ -31,6 +33,22 @@ EternaCitySouthHouse_ProfOak:
     Message EternaCitySouthHouse_Text_PokemonThatEvolvesTradingWithUpgrade
     GoTo EternaCitySouthHouse_ActivateRoamingLegendaryBirds
     End
+
+EternaCitySouthHouse_OnTransition:
+    ClearFlag FLAG_HIDE_ETERNA_CITY_SOUTH_HOUSE_PROF_OAK
+    End
+
+EternaCitySouthHouse_TryAzureFlute:
+    GetRunRule 10, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaCitySouthHouse_EventReturn
+    Message EternaCitySouthHouse_Text_RunAzureFlute
+    SetVar VAR_0x8004, ITEM_AZURE_FLUTE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, EternaCitySouthHouse_EventBagFull
+    Common_GiveItemQuantity
+    GetRunRule 11, VAR_RESULT
+    CloseMessage
+    Return
 
 EternaCitySouthHouse_TryMemberCard:
     GetRunRule 6, VAR_RESULT

@@ -1600,10 +1600,7 @@ CommonScript_AskUseAzureFlute:
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfNe VAR_0x8004, 31, CommonScript_CantUseAzureFlute
     GoToIfNe VAR_0x8005, 52, CommonScript_CantUseAzureFlute
-    CheckGameCompleted VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CommonScript_CantUseAzureFlute
-    GetNationalDexEnabled VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CommonScript_CantUseAzureFlute
+    GoToIfLt VAR_EXITED_DISTORTION_WORLD_STATE, 2, CommonScript_CantUseAzureFlute
     CheckDistributionEvent DISTRIBUTION_EVENT_ARCEUS, VAR_MAP_LOCAL_0x00
     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CommonScript_CantUseAzureFlute
     GoToIfSet FLAG_CAUGHT_ARCEUS, CommonScript_CantUseAzureFlute

@@ -76,6 +76,10 @@
     {
       "id": "EternaCitySouthHouse_Text_RunOaksLetter",
       "en_US": "Oak: I have another favor to ask.\nPlease take this letter.\rMeet me at the white rock on\nRoute 224 when you have time."
+    },
+    {
+      "id": "EternaCitySouthHouse_Text_RunAzureFlute",
+      "en_US": "Oak: This flute has a mysterious\nsound. Please take it with you.\rAfter the crisis at Mt. Coronet,\ntry playing it at Spear Pillar."
     }
   ]
 }

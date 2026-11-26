@@ -90,9 +90,6 @@ CanalaveCity_HideProfRowanAndCounterpart:
 
 CanalaveCity_CheckDoDarkraiEvent:
     GoToIfSet FLAG_CAUGHT_DARKRAI, CanalaveCity_SetMapLocalFalse
-    GoToIfUnset FLAG_GAME_COMPLETED, CanalaveCity_SetMapLocalFalse
-    GetNationalDexEnabled VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CanalaveCity_SetMapLocalFalse
     CheckItem ITEM_MEMBER_CARD, 1, VAR_MAP_LOCAL_0x00
     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, CanalaveCity_SetMapLocalFalse
     CheckDistributionEvent DISTRIBUTION_EVENT_DARKRAI, VAR_MAP_LOCAL_0x00

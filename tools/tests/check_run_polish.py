@@ -39,6 +39,7 @@ def main():
     for file, species, command in [
         ('rock_peak_ruins','REGIROCK','StartLegendaryBattle'),('iceberg_ruins','REGICE','StartLegendaryBattle'),
         ('iron_ruins','REGISTEEL','StartLegendaryBattle'),('snowpoint_temple_b5f','REGIGIGAS','StartLegendaryBattle'),
+        ('hall_of_origin','ARCEUS','StartLegendaryBattle'),
         ('acuity_cavern','UXIE','StartLegendaryBattle'),('valor_cavern','AZELF','StartLegendaryBattle'),
         ('newmoon_island_forest','DARKRAI','StartLegendaryBattle'),('flower_paradise','SHAYMIN','StartFatefulEncounter'),
         ('spear_pillar_dialga','DIALGA','StartLegendaryBattle'),('spear_pillar_palkia','PALKIA','StartLegendaryBattle'),
@@ -57,7 +58,7 @@ def main():
         zones, ordinary = table('sRunMapZones'), table('sRunWildZones')
         assert ordinary[zones[maps.index('MAP_HEADER_JUBILIFE_CITY')]] == 0
         assert ordinary[zones[maps.index('MAP_HEADER_ROUTE_201')]] == 1
-    print('PASS: 25 option explanations plus preset/seed/review, native-font LCD/help bounds, 14 static/roaming paths, three wild-partner loaders')
+    print('PASS: 25 option explanations plus preset/seed/review, native-font LCD/help bounds, native static/roaming paths, three wild-partner loaders')
     print('NOT TESTED: button execution, Ball use in ARM battles, graphics on DS, title teardown or real-flash writes')
     if '--preview' in sys.argv:
         preview(messages, charmap, widths)

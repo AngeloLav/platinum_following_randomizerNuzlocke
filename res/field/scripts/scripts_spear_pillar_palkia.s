@@ -12,10 +12,7 @@ SpearPillarPalkia_OnTransition:
     End
 
 SpearPillarPalkia_TryEnableHallOfOrigin:
-    CheckGameCompleted VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarPalkia_TryEnableHallOfOriginEnd
-    GetNationalDexEnabled VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarPalkia_TryEnableHallOfOriginEnd
+    GoToIfLt VAR_EXITED_DISTORTION_WORLD_STATE, 2, SpearPillarPalkia_TryEnableHallOfOriginEnd
     CheckItem ITEM_AZURE_FLUTE, 1, VAR_MAP_LOCAL_0x00
     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SpearPillarPalkia_TryEnableHallOfOriginEnd
     CheckDistributionEvent DISTRIBUTION_EVENT_ARCEUS, VAR_MAP_LOCAL_0x00

@@ -43,6 +43,7 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "run_game.h"
+#include "run_roamer.h"
 #include "pokeradar.h"
 #include "roaming_pokemon.h"
 #include "rtc.h"
@@ -1414,7 +1415,28 @@ static void AddRoamerToEnemyParty(const u32 trainerID, Roamer *roamer, FieldBatt
     u32 roamerStatusCondition = Roamer_GetData(roamer, ROAMER_DATA_STATUS);
     u16 roamerCurrentHP = Roamer_GetData(roamer, ROAMER_DATA_CURRENT_HP);
 
+    SpecialEncounter *speEnc = SaveData_GetSpecialEncounters(battle->saveData);
+    u8 slot;
+    for (slot = 0; slot < ROAMING_SLOT_MAX; slot++) {
+        if (SpecialEncounter_GetRoamer(speEnc, slot) == roamer) break;
+    }
+    GF_ASSERT(slot < ROAMING_SLOT_MAX);
+    battle->runEncounterSource = RUN_SOURCE_STATIC;
+    battle->runEventKey = RunRoamer_EventKey(slot);
+    u16 species = RunGame_RandomSpecies(RUN_SOURCE_STATIC, battle->runEventKey, 0, RunRoamer_OriginalSpecies(slot));
+
     Pokemon_InitAndCalcStats(mon, roamerSpecies, roamerLevel, roamerCombinedIVs, roamerPersonality);
+    if (species != roamerSpecies) {
+        // Also covers roamers already active in an older compatible save.
+        // Convert once, preserving PID/IVs/status and proportional damage.
+        u16 previousMaxHP = Pokemon_GetValue(mon, MON_DATA_MAX_HP, NULL);
+        Pokemon_InitAndCalcStats(mon, species, roamerLevel, roamerCombinedIVs, roamerPersonality);
+        u16 maxHP = Pokemon_GetValue(mon, MON_DATA_MAX_HP, NULL);
+        roamerCurrentHP = ((u32)roamerCurrentHP * maxHP + previousMaxHP - 1) / previousMaxHP;
+        if (roamerCurrentHP > maxHP) roamerCurrentHP = maxHP;
+        Roamer_SetData(roamer, ROAMER_DATA_SPECIES, species);
+        Roamer_SetData(roamer, ROAMER_DATA_CURRENT_HP, roamerCurrentHP);
+    }
     Pokemon_SetValue(mon, MON_DATA_OT_ID, &trainerID);
     Pokemon_SetValue(mon, MON_DATA_STATUS, &roamerStatusCondition);
     Pokemon_SetValue(mon, MON_DATA_HP, &roamerCurrentHP);

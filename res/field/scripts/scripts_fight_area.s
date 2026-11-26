@@ -31,6 +31,7 @@
     ScriptEntryEnd
 
 FightArea_OnTransition:
+    CallIfGe VAR_FIGHT_AREA_STATE, 2, FightArea_HideBlockade
     GoToIfEq VAR_FIGHT_AREA_STATE, 1, FightArea_SetRivalPositionBattleFrontierGate
     GoToIfGe VAR_STARK_MOUNTAIN_ROOM_3_STATE, 1, FightArea_HideRival
     End
@@ -175,14 +176,17 @@ FightArea_PostBattleVolknerFlint:
     ApplyMovement LOCALID_PLAYER, FightArea_Movement_PlayerWatchBuckLeave
     WaitMovement
     RemoveObject LOCALID_BUCK
-    GetNationalDexEnabled VAR_RESULT
-    CallIfEq VAR_RESULT, TRUE, FightArea_RemoveBlockade
+    Call FightArea_RemoveBlockade
     SetVar VAR_FIGHT_AREA_STATE, 2
     Return
 
 FightArea_RemoveBlockade:
     RemoveObject LOCALID_ACE_TRAINER_M_2
     RemoveObject LOCALID_BLACK_BELT_2
+    SetFlag FLAG_HIDE_FIGHT_AREA_BLOCKADE
+    Return
+
+FightArea_HideBlockade:
     SetFlag FLAG_HIDE_FIGHT_AREA_BLOCKADE
     Return
 

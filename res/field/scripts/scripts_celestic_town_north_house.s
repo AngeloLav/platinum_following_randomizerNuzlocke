@@ -39,7 +39,7 @@ CelesticTownNorthHouse_Elder:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_GAME_COMPLETED, CelesticTownNorthHouse_IDidSomeResearch
+    GoToIfGe VAR_EXITED_DISTORTION_WORLD_STATE, 2, CelesticTownNorthHouse_IDidSomeResearch
     GoToIfSet FLAG_FIRST_ARRIVAL_CANALAVE_CITY, CelesticTownNorthHouse_CelesticOldestTown
     Message CelesticTownNorthHouse_Text_UsingSurfGoPlaces
     GoTo CelesticTownNorthHouse_ElderEnd

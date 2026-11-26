@@ -244,7 +244,7 @@ The original Pokémon Platinum event areas are accessible through normal postgam
 - **Darkrai — Harbor Inn / Newmoon Island:** obtain the **Member Card** through the implemented in-game event path. The original Cresselia/Lunar Wing and Sailor Eldritch family prerequisites still matter.
 - **Shaymin — Route 224 / Seabreak Path / Flower Paradise:** obtain **Oak's Letter** and follow Professor Oak's original event sequence.
 
-The event-item acquisition path uses Professor Oak in **Eterna City's south house** after game completion and the National Pokédex. The Member Card has the additional Cresselia-related prerequisite. Both are genuine static encounters, separate from normal route capture limits, and their event items are excluded from Field Item Randomization.
+Professor Oak is available in **Eterna City's south house during the story** and supplies Oak's Letter and the Azure Flute. After helping the sailor's son, he also supplies the Member Card. No League victory or National Pokédex is required. Darkrai and Shaymin remain genuine static encounters, separate from normal route capture limits, and their event items are excluded from Field Item Randomization. The Azure Flute uses the native Hall of Origin event after the Distortion World story has concluded.
 
 These are **original event sequences being made accessible**, not direct Pokémon gifts or arbitrary wild-table additions. Full event progression still needs dedicated emulator testing.
 
@@ -422,8 +422,15 @@ This is an **unofficial, fan-made, noncommercial source-code project**, not affi
 The current feature branch adds X-button explanations, one Permadeath setting,
 clamped numerical controls, Ultra High1/512 shinies, friendly story-partner
 randomization, safe randomized catching demonstrations, automatic fresh-run configuration after Game Over,
-and a redesigned native Pokétch LCD. Postgame National Dex unlocks the original
-Regi ruins without an imported event Pokémon; original puzzles remain.
+and a redesigned native Pokétch LCD. The original Regi ruins now open during
+the story without an imported event Pokémon, League victory or National Dex;
+original puzzles remain. Snowpoint Temple, the Battle Zone ship, Heatran's quest
+and the Route224 passage are also accessible before the League. Dialga/Palkia
+unlock through the Celestic elder after the Distortion World; their orbs remain
+required. These event-access changes preserve the current run's save format,
+seed and species-data fingerprint. No new encounters are added. The five native
+roamers keep their movement and now follow the static Randomizer setting too;
+existing caught/defeated events stay completed. Original encounter levels remain.
 See [implementation, save compatibility and regression checklist](docs/RUN_ENGINE.md).
 The player supplied playtest feedback and a physical-console photo; the new
 revision still requires its own emulator/hardware acceptance testing.

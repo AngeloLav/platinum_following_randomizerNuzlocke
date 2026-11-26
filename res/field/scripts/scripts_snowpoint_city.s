@@ -31,9 +31,7 @@ SnowpointCity_CoordEvent_TempleGuard:
     WaitMovement
     Message SnowpointCity_Text_OnlyChosenMayEnterTemple
     CloseMessage
-    GetNationalDexEnabled VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, SnowpointCity_CheckAllowEnterTemple
-    GoTo SnowpointCity_TempleGuardBlockPlayer
+    GoTo SnowpointCity_CheckAllowEnterTemple
     End
 
 SnowpointCity_TempleGuardBlockPlayer:
@@ -44,7 +42,6 @@ SnowpointCity_TempleGuardBlockPlayer:
     End
 
 SnowpointCity_CheckAllowEnterTemple:
-    GoToIfUnset FLAG_GAME_COMPLETED, SnowpointCity_TempleGuardBlockPlayer
     GoTo SnowpointCity_CallAllowEnterTemple
 
     .balign 4, 0
@@ -66,9 +63,7 @@ SnowpointCity_TempleGuard:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GetNationalDexEnabled VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, SnowpointCity_TempleGuardNationalDex
-    GoTo SnowpointCity_MayNotEnterTemple
+    GoTo SnowpointCity_TempleGuardNationalDex
 
 SnowpointCity_MayNotEnterTemple:
     Message SnowpointCity_Text_OnlyChosenMayEnterTemple2
@@ -78,7 +73,6 @@ SnowpointCity_MayNotEnterTemple:
     End
 
 SnowpointCity_TempleGuardNationalDex:
-    GoToIfUnset FLAG_GAME_COMPLETED, SnowpointCity_MayNotEnterTemple
     GoToIfEq VAR_SNOWPOINT_CITY_STATE, 0, SnowpointCity_OnlyChosenMayEnterTemple
     Message SnowpointCity_Text_BuiltInAncientTimes
     WaitButton
@@ -180,7 +174,6 @@ SnowpointCity_SailorSSSpiral:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfUnset FLAG_GAME_COMPLETED, SnowpointCity_ILookForwardToAGreatTrainer
     Message SnowpointCity_Text_SailToBattleZone
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, SnowpointCity_TakeShipToBattleZone

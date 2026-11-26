@@ -788,6 +788,7 @@ static BOOL ScrCmd_GetRunRule(ScriptContext *ctx)
     else if (rule == 5) *result = RunState_LossReason(RunSession_State());
     else if (rule >= 6 && rule <= 9) *result = RunGame_EventOffer(ctx->fieldSystem->saveData,
         (rule - 6) & 1, rule >= 8);
+    else if (rule == 10 || rule == 11) *result = RunGame_EventOffer(ctx->fieldSystem->saveData, 2, rule == 11);
     return FALSE;
 }
 
@@ -7298,28 +7299,8 @@ static BOOL ScrCmd_CheckPartyHasFatefulEncounterRegigigas(ScriptContext *ctx)
 {
     u16 *destVar = ScriptContext_GetVarPointer(ctx);
 
-    *destVar = FALSE;
-    // Native ruins and dot puzzles remain intact. Postgame National Dex
-    // substitutes for the expired distributed-Regigigas requirement.
-    if (SystemFlag_CheckGameCompleted(SaveData_GetVarsFlags(ctx->fieldSystem->saveData))
-        && Pokedex_IsNationalDexObtained(SaveData_GetPokedex(ctx->fieldSystem->saveData))) {
-        *destVar = TRUE;
-        return FALSE;
-    }
-    int partyCount = Party_GetCurrentCount(SaveData_GetParty(ctx->fieldSystem->saveData));
-
-    for (int i = 0; i < partyCount; i++) {
-        Pokemon *mon = Party_GetPokemonBySlotIndex(SaveData_GetParty(ctx->fieldSystem->saveData), i);
-
-        if (!Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL)) {
-            if (Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL) == SPECIES_REGIGIGAS) {
-                if (Pokemon_GetValue(mon, MON_DATA_FATEFUL_ENCOUNTER, NULL) == TRUE) {
-                    *destVar = TRUE;
-                    return FALSE;
-                }
-            }
-        }
-    }
-
+    // Preserve the native opcode/warp ABI. Ruins open during the story;
+    // their puzzles and persistent caught states remain authoritative.
+    *destVar = TRUE;
     return FALSE;
 }

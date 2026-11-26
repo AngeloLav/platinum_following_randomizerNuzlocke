@@ -39,8 +39,7 @@
 static BOOL RunGame_EventPrerequisites(SaveData *save, u8 event)
 {
     VarsFlags *vars = SaveData_GetVarsFlags(save);
-    return event < 2 && SystemFlag_CheckGameCompleted(vars)
-        && Pokedex_IsNationalDexObtained(SaveData_GetPokedex(save))
+    return event < 3
         && (event != 0 || VarsFlags_CheckFlag(vars, FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY));
 }
 
@@ -48,8 +47,9 @@ BOOL RunGame_EventOffer(SaveData *save, u8 event, BOOL claim)
 {
     if (!RunGame_EventPrerequisites(save, event)) return FALSE;
     VarsFlags *vars = SaveData_GetVarsFlags(save);
-    enum DistributionEvent distribution = event == 0 ? DISTRIBUTION_EVENT_DARKRAI : DISTRIBUTION_EVENT_SHAYMIN;
-    u16 item = event == 0 ? ITEM_MEMBER_CARD : ITEM_OAKS_LETTER;
+    enum DistributionEvent distribution = event == 0 ? DISTRIBUTION_EVENT_DARKRAI
+        : event == 1 ? DISTRIBUTION_EVENT_SHAYMIN : DISTRIBUTION_EVENT_ARCEUS;
+    u16 item = event == 0 ? ITEM_MEMBER_CARD : event == 1 ? ITEM_OAKS_LETTER : ITEM_AZURE_FLUTE;
     BOOL hasItem = Bag_CanRemoveItem(SaveData_GetBag(save), item, 1, HEAP_ID_FIELD2);
     // Existing legitimate items can activate their native event too. Never set
     // the distribution flag before the key item has actually entered the Bag.

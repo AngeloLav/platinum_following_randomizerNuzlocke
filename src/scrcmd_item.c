@@ -13,6 +13,7 @@
 #include "item.h"
 #include "script_manager.h"
 #include "run_extras.h"
+#include "run_event_items.h"
 #include "run_session.h"
 #include "unk_0205DFC4.h"
 
@@ -49,7 +50,7 @@ BOOL ScrCmd_CanFitItem(ScriptContext *ctx)
     if (scriptID >= SCRIPT_ID_OFFSET_VISIBLE_ITEMS && scriptID < SCRIPT_ID_OFFSET_HIDDEN_ITEMS) {
         u16 localID = *(u16 *)FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_DATA_TARGET_OBJECT_ID);
         item = RunExtras_FieldItem(RunSession_Config(),
-            (((u32)fieldSystem->location->mapHeaderID << 16) | scriptID) ^ (localID * 0x9E3779B9u), item);
+            (((u32)RunEventItems_OriginalMap(fieldSystem->location->mapHeaderID) << 16) | scriptID) ^ (localID * 0x9E3779B9u), item);
         *FieldSystem_GetVarPointer(fieldSystem, 0x8004) = item;
     }
 

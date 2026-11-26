@@ -1,5 +1,150 @@
 # Integrated run engine
 
+## Pre-League native legendary events — 2026-11-15
+
+Requested scope: all legendary/mythical encounters during the story, without
+League victory or the National Dex, while continuing an existing save. The
+player clarified: only events already present in the base game; no new
+encounters/species. The18 native legendary/mythical events remain in their
+native locations. The five roamers retain their roaming behavior. Species
+without a native event, such as Mew, Celebi and Jirachi, are not added.
+
+Changes:
+
+- All three Regi entrance selectors choose the actual puzzle map. The original
+  script opcode is retained; it no longer requires an event Regigigas, Hall of
+  Fame or National Dex. Both statue and final-dot League guards are removed.
+  Puzzle tiles, state values, battle levels30 and caught state290 are unchanged.
+  Statue text no longer instructs the player to bring their Master.
+- The three visible and three hidden pickups from the alternative empty rooms
+  remain available in their puzzle variants, at the native coordinates, with
+  the same scripts and one-time flags. Existing collected items do not respawn
+  or duplicate. Their field-item seed keys use the original room IDs and local
+  IDs, so the current run's randomized pickups do not change. Other maps keep
+  their original keys. No new item reward or encounter has been added.
+- Snowpoint Temple admits the player through the native Candice sequence.
+  Regigigas retains the three-titan requirement, including the existing
+  randomized-ruins completion proof, and its native level1 battle.
+- The Snowpoint ship runs before the League. The Battle Zone's original arrival
+  story and battles remain; the National Dex blockade is removed after that
+  sequence, including for saves already past it. Heatran still requires the
+  Stark Mountain/Charon/Buck quest, but no longer requires postgame or the Dex.
+- The Celestic elder unlocks Dialga/Palkia after leaving the Distortion World
+  (state>=2). The original orbs, warps, portal battles and caught flags remain.
+- The Canalave nightmare/Fullmoon quest can start on reaching Canalave. Its
+  native Lunar Wing and boy-recovery sequence still precedes Darkrai access.
+- Oak is visible in Eterna's south house on entry, including existing saves.
+  His existing Letter/Card delivery paths no longer require postgame or the
+  Dex. The new Azure Flute delivery uses appended rule values10/11 and the
+  native item/distribution flag. A receipt flag is set only after the actual
+  key item reaches the Bag. Oak's dialogue/script entries are appended, not
+  renumbered. Shaymin's Victory Road passage/Route224/Flower Paradise and
+  Darkrai's Canalave/Harbor Inn/Newmoon gates are all updated consistently.
+- Azure Flute's C item-use guard, all three Spear Pillar transition scripts and
+  the common flute script use the completed Distortion World story in place
+  of League/Dex checks. Original position, map, distribution and caught checks
+  remain, preventing an Arceus sequence during the Galactic crisis.
+- Scripted encounters still use the existing static Randomizer domain. The
+  five roamers now use that same configuration switch instead of always
+  retaining their original species. OFF preserves their original species;
+  ON uses a stable native-slot key0x524F0000|slot independent of the current
+  route and the wild Randomizer switch. Seed, BST weighting and pool rules
+  are handled by the unchanged RunGame_RandomSpecies implementation.
+- Roamer post-battle updates resolve the original event slot, not the replaced
+  species. Two events can map to the same species without consuming each
+  other. Ordinary wild battles never update a roamer's caught/defeated state.
+  PID, IVs, status, native level, route movement and flee mechanics remain.
+
+Compatibility: no schema, persistent structure, snapshot layout, map ID,
+species data, existing scripted encounter key or Pokemon marker changes;
+no caught flags are reset.
+RUNC schema/rules3, state schema1 and species fingerprint0x59FB5FE7 remain.
+No save-format migration, flag reset, new game, death recovery or forced save occurs.
+Static records retain their native map/species keys and quota exemption.
+Roamers previously active in the save are adapted on their next encounter only
+if their stored species differs from the configured replacement. The existing
+Roamer structure remains20 bytes. Its native species/HP fields are updated
+normally: HP is converted proportionally once, using the original saved PID,
+IVs and level; subsequent battles retain exact HP and status. No caught or
+defeated roamer is reactivated. Party/box Pokemon are not changed. Legacy
+per-route roaming history remains visible; future attempts aggregate under
+the stable event-slot key instead. This adds no persistent fields or sectors.
+An existing save in the empty Iron Island item chamber must leave and re-enter
+through Iron Island B3F so the entrance selector can choose the puzzle room.
+Use an ordinary in-game save, not an old executable's emulator save state.
+
+Validation: check_preleague_events.py compiles the actual C entrance, item-use
+and event-offer functions with host fixtures (65,536 receipt combinations plus
+flute story/map cases), and audits the script access chains, puzzle/caught
+conditions and local branch labels. run_engine_tests.py also covers existing
+save codecs, stable mappings, native gameplay, PC conversion and permadeath.
+check_run_roamers.py compiles the actual party-construction and post-battle
+functions:180 cases cover the five slots, static OFF/ON, active compatible
+states, partial HP, colliding replacements, catch/KO/flee, exact subsequent HP
+and exclusion of ordinary wild captures. Native crypto/stats are host fixtures.
+The event check also compares all six pickups to their original definitions
+and executes the C map-key aliases over2000 map IDs. Reachability is checked
+using the actual terrain collision bitmaps of maps644/646/648; rendered map
+models, interactive puzzles and ARM execution still require playtesting.
+These checks do not execute ARM scripts, load a real save or test graphics.
+
+Executed validation for this revision:
+
+- run_engine_tests.py: PASS, including native4411-record data comparison,
+  save codecs, snapshot/torn-write handling, permadeath/PC and roamer fixtures.
+- check_preleague_events.py: PASS, including the unchanged complete native
+  encounter inventory and real terrain collision reachability.
+- check_run_integration.py and check_run_polish.py: PASS, including appended
+  script/text IDs, glyphs and native UI bounds.
+- Incremental make rom: exit0,37/37 for event access; final increment exit0,
+  14/14 for roamers/pickups. No clean, build deletion, SDK rebuild or history
+  changes. Make reported Windows/WSL clock skew; no compiler or I/O failures
+  occurred in either build. Ninja plans are in artifacts/preleague-build-plan.log
+  and artifacts/preleague-final-build-plan.log.
+- Final build/pokeplatinum.us.nds:134217728 bytes; SHA256
+  CE79919829DAF2BC2FADF968FA7A167BA1DA8C9ECB68919F12E350BE74FAC23A.
+  check_run_rom.py PASS: NDS CRC16 F31E, ARM9/FAT and122 overlay bounds,
+  parent/BSS ranges. Static end02113F20, BSS end021F3080, arena022935C0;
+  unallocated static budget70192 bytes before metadata/OS costs. Runtime heap
+  and VRAM behavior have not been tested.
+- Game code remains CPUE. The user's build/FinalPokeplatinum.us.nds is retained
+  unchanged (SHA256948D330DD6E71CBA4CCA1A66A1010B6E3070D2A22A6E2B350001A220BC7FD040).
+  Protected Following/heap, Pokemon/PC fix and persistent-codec sources have no
+  changes in this revision. Data fingerprint remains0x59FB5FE7.
+- No emulator/3DS execution or real-save load was performed for this revision.
+
+Acceptance checklist: continue the current save; re-enter all
+three Regi puzzle rooms without event Regigigas and solve the dots; verify
+caught statues stay completed. Enter Snowpoint Temple, sail to/from the Battle
+Zone and complete the native Heatran quest. After Giratina, speak to the
+Celestic elder and check both orb portals; obtain/play the flute and return
+from Hall of Origin. Finish the Canalave boy/Lunar Wing/Member Card/Harbor Inn
+chain and Oak's Letter/Route224 gratitude sequence. Check exhausted-route
+capture exemptions, failed-event behavior, full-party PC storage, save/reload
+and Following at each map/battle transition. For each roamer check static
+randomization OFF/ON independently of wild randomization, repeated encounters
+with damage/status, and original quest completion after a replacement catch.
+None of these playtests has been
+performed by the agent.
+
+Native event guide (all original levels are retained):
+
+| Pokemon | Access during the story |
+| --- | --- |
+| Registeel | Iron Island B3F entrance; seven-dot Iron Ruins puzzle. Leave/re-enter if the save is in the old empty room. |
+| Regice | Mt. Coronet north room2 entrance; seven-dot Iceberg Ruins puzzle. |
+| Regirock | Route228 entrance, reachable through the Snowpoint ship/Battle Zone; seven-dot Rock Peak Ruins puzzle. |
+| Regigigas | Snowpoint Temple B5F; native three-titan requirement or the existing randomized-ruins capture proof. |
+| Uxie / Azelf / Mesprit | Continue the native lake-trio story after the Distortion World. Mesprit remains a roamer. |
+| Giratina | Native Distortion World story; native Turnback Cave alternative where applicable. |
+| Dialga / Palkia | After the Distortion World, speak to the Celestic elder; take the corresponding orb to Spear Pillar. Native HM navigation remains. |
+| Heatran | Snowpoint ship/Battle Zone, Stark Mountain and the native Charon/Buck quest. |
+| Cresselia | Visit the sailor's son in Canalave and follow the Fullmoon/Lunar Wing quest. Remains a roamer. |
+| Articuno / Zapdos / Moltres | Speak to Oak in Eterna's south house and complete his native Up-Grade conversation. Remain roamers. |
+| Darkrai | Help the sailor's son, obtain Oak's Member Card, then use the native Harbor Inn/Newmoon sequence. |
+| Shaymin | Obtain Oak's Letter, reach Route224 through Victory Road, and complete the native gratitude sequence. |
+| Arceus | Obtain Oak's Azure Flute; after the Distortion World, use the native flute tile at Spear Pillar. |
+
 ## PC permadeath fix with save compatibility — 2026-11-10
 
 The user reported that healthy captures sent to the PC with a full party,

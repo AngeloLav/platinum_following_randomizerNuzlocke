@@ -15,12 +15,13 @@
 #include "party.h"
 #include "pokemon.h"
 #include "roaming_pokemon.h"
+#include "run_roamer.h"
 #include "special_encounter.h"
 #include "system_vars.h"
 #include "vars_flags.h"
 
 static void MoveRoamersOffMap(SpecialEncounter *param0, const int currentMap);
-static Roamer *GetBattledRoamer(SpecialEncounter *speEnc, const int species);
+static Roamer *GetBattledRoamer(SpecialEncounter *speEnc, const FieldBattleDTO *battle);
 
 void RoamerAfterBattle_UpdateRoamers(FieldSystem *fieldSystem, FieldBattleDTO *battleParams)
 {
@@ -32,10 +33,10 @@ void RoamerAfterBattle_UpdateRoamers(FieldSystem *fieldSystem, FieldBattleDTO *b
     Party *enemyParty = battleParams->parties[1];
     Pokemon *enemyMon = Party_GetPokemonBySlotIndex(enemyParty, 0);
     specialEncounter = SaveData_GetSpecialEncounters(fieldSystem->saveData);
-    wildSpecies = Pokemon_GetValue(enemyMon, MON_DATA_SPECIES, NULL);
-    roamer = GetBattledRoamer(specialEncounter, wildSpecies);
+    roamer = GetBattledRoamer(specialEncounter, battleParams);
 
     if (roamer != NULL) {
+        wildSpecies = RunRoamer_OriginalSpecies(RunRoamer_EventSlot(battleParams->runEventKey));
         roamerHP = (u16)(Pokemon_GetValue(enemyMon, MON_DATA_HP, NULL));
         roamerStatus = (u8)(Pokemon_GetValue(enemyMon, MON_DATA_STATUS, NULL));
 
@@ -75,20 +76,10 @@ static void MoveRoamersOffMap(SpecialEncounter *speEnc, const int currentMap)
     }
 }
 
-static Roamer *GetBattledRoamer(SpecialEncounter *speEnc, const int species)
+static Roamer *GetBattledRoamer(SpecialEncounter *speEnc, const FieldBattleDTO *battle)
 {
-    u8 i;
-    Roamer *roamer;
-
-    for (i = 0; i < ROAMING_SLOT_MAX; i++) {
-        if (SpecialEncounter_IsRoamerActive(speEnc, i)) {
-            roamer = SpecialEncounter_GetRoamer(speEnc, i);
-
-            if (species == Roamer_GetData(roamer, ROAMER_DATA_SPECIES)) {
-                return roamer;
-            }
-        }
-    }
-
-    return NULL;
+    u8 slot = RunRoamer_EventSlot(battle->runEventKey);
+    if (!(battle->battleType & BATTLE_TYPE_ROAMER) || slot >= ROAMING_SLOT_MAX
+        || !SpecialEncounter_IsRoamerActive(speEnc, slot)) return NULL;
+    return SpecialEncounter_GetRoamer(speEnc, slot);
 }

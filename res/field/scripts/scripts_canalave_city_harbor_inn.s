@@ -10,16 +10,7 @@
 
 CanalaveCityHarborInn_OnTransition:
     SetFlag FLAG_HIDE_CANALAVE_CITY_HARBOR_INN_GYM_GUIDE
-    GoToIfUnset FLAG_CAUGHT_DARKRAI, CanalaveCityHarborInn_CheckGameCompleted
-    End
-
-CanalaveCityHarborInn_CheckGameCompleted:
-    GoToIfSet FLAG_GAME_COMPLETED, CanalaveCityHarborInn_CheckNationalDexEnabled
-    End
-
-CanalaveCityHarborInn_CheckNationalDexEnabled:
-    GetNationalDexEnabled VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, CanalaveCityHarborInn_CheckMemberCard
+    GoToIfUnset FLAG_CAUGHT_DARKRAI, CanalaveCityHarborInn_CheckMemberCard
     End
 
 CanalaveCityHarborInn_CheckMemberCard:
